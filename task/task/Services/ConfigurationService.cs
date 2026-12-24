@@ -16,7 +16,15 @@ namespace task.Services
         public bool Validate(GameConfiguration conf)
         {
             if (conf.Moves.Count % 2 == 1 && conf.Moves.Count >= 3)
-                return true;
+            {
+                var uniqueNames = conf.Moves
+                .Select(move => move.Name.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Count();
+
+                if (uniqueNames == conf.Moves.Count)
+                    return true;
+            }            
             return false;
         }
     }

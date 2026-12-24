@@ -6,6 +6,7 @@ import moveNames from '../data/moveNames';
 function ConfigurationPage({ configuration, setConfiguration }) {
     const [draggedId, setDraggedId] = useState(null);
     const [editingId, setEditingId] = useState(null);
+    const [renameError, setRenameError] = useState("");
     const [newName, setNewName] = useState("");
     const moves = configuration?.moves ?? [];
 
@@ -56,6 +57,16 @@ function ConfigurationPage({ configuration, setConfiguration }) {
 
         if (!trimmedName) return;
 
+        const alreadyExists = moves.some(move =>
+            move.id !== editingId &&
+            move.name.trim().toLowerCase() === trimmedName.toLowerCase()
+        );
+
+        if (alreadyExists) {
+            setRenameError("A move with this name already exists");
+            return;
+        }
+
         setConfiguration(prev => ({
             ...prev,
             moves: prev.moves.map(move =>
@@ -67,6 +78,7 @@ function ConfigurationPage({ configuration, setConfiguration }) {
 
         setEditingId(null);
         setNewName("");
+        setRenameError("");
     }
 
     function handleCancelRename() {
@@ -81,6 +93,7 @@ function ConfigurationPage({ configuration, setConfiguration }) {
         <Link to="/">
             Game page
         </Link>
+        {renameError && <p className="error">{renameError}</p>}
         {moves.map((move) => (
         <div 
         className="move-item" 
