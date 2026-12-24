@@ -7,8 +7,19 @@ import './App.css'
 const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
-  const [configuration, setConfiguration] = useState(null);
+  const [configuration, setConfiguration] = useState(() => {
+    try {
+        const savedConfiguration = localStorage.getItem('gameConfiguration');
+        return savedConfiguration ? JSON.parse(savedConfiguration) : null;
+    } catch (error) {
+        console.error('Failed to restore configuration:', error);
+        return null;
+    }
+  });
+
   useEffect(() => {
+    if (configuration) return;
+
     async function loadConfiguration() {
       const response = await fetch(`${API_URL}/configuration/default`);
       if (!response.ok) {
@@ -20,8 +31,13 @@ function App() {
     }
 
     loadConfiguration().catch(console.error);
-  }, []);
+  }, [configuration]);
 
+  useEffect(() => {
+    if (configuration) {
+        localStorage.setItem('gameConfiguration', JSON.stringify(configuration));
+    }
+  }, [configuration]);
   return (
     <Routes>
       <Route path="/" element={<GamePage 
