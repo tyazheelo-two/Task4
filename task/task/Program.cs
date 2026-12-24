@@ -16,11 +16,14 @@ namespace task
             builder.Services.AddScoped<HmacService>();
             builder.Services.AddSingleton<RoundStorageService>();
 
+            var frontendOrigin = builder.Configuration["FRONTEND_ORIGIN"]
+                                 ?? "http://localhost:5173";
+
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("ReactPolicy", policy =>
                 {
-                    policy.WithOrigins("http://localhost:5173")
+                    policy.WithOrigins(frontendOrigin)
                           .AllowAnyHeader()
                           .AllowAnyMethod()
                           .AllowCredentials();
@@ -38,8 +41,6 @@ namespace task
             });
 
             var app = builder.Build();
-
-            app.UseHttpsRedirection();
 
             app.UseRouting();
 
