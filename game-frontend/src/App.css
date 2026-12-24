@@ -22,3 +22,7 @@ h2, h1{
 .error{
   color: red;
 }
+
+button{
+  margin:5px;
+}

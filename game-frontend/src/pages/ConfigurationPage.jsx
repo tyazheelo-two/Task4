@@ -86,6 +86,15 @@ function ConfigurationPage({ configuration, setConfiguration }) {
         setNewName("");
     }
 
+    function handleRemoveMove(id) {
+    if (moves.length <= 3) return;
+
+    setConfiguration(prev => ({
+        ...prev,
+        moves: prev.moves.filter(move => move.id !== id)
+    }));
+}
+
     return ( 
     <main>
       <section className="configuration">
@@ -122,6 +131,13 @@ function ConfigurationPage({ configuration, setConfiguration }) {
                 <span>{move.name}</span>
                 <button type="button" onClick={() => handleRename(move)}>
                     Rename
+                </button>
+                <button
+                    type="button"
+                    onClick={() => handleRemoveMove(move.id)}
+                    disabled={moves.length <= 3}
+                >
+                    Remove
                 </button>
             </>
         )}
