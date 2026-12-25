@@ -15,9 +15,5 @@ namespace task.Services
         {
             rounds[sessionId] = data;
         }
-        public void Remove(string sessionId)
-        {
-            rounds[sessionId] = null;
-        }
     }
 }

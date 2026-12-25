@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
 using task.Domain;
+using task.Requests;
 using task.Services;
 
 namespace task.Controller
@@ -55,18 +57,36 @@ namespace task.Controller
             var roundData = _roundStorageService.Get(sessionId);
             if(roundData != null)
             {
-                var result = _gameRuleService.DetermineOutcome(moveId, roundData.ComputerMove.Id, roundData.conf);
+                var playerMove = _configurationService.GetMove(roundData.conf, moveId);
+                if (playerMove == null)
+                    return BadRequest("Invalid player move id");
+                var result = _gameRuleService.DetermineOutcome(playerMove.Id, roundData.ComputerMove.Id, roundData.conf);
                 bool verification = _hmacService.VerifyCommitment(roundData.ComputerMove, roundData.Secret, roundData.OriginalCommitment);
                 if (verification)
                     return Ok(new { 
                         Outcome = result.Outcome,
-                        Verification = verification,
-                        ComputerMove = roundData.ComputerMove.Name
+                        ComputerMove = roundData.ComputerMove,
+                        PlayerMove = playerMove,
+                        Secret = roundData.Secret
                     });
                 else
                     return BadRequest("Hmac problems");
             }
             return BadRequest("Can't find info with such session Id");
+        }
+
+        [HttpPost("verify")]
+        public IActionResult GameVerification([FromBody] VerificationRequest request)
+        {
+            var calculatedHash = _hmacService.CreateCommitment(
+                request.ComputerMove,
+                request.Secret
+            );
+
+            return Ok(new
+            {
+                CalculatedHash = calculatedHash
+            });
         }
     }
 }

@@ -20,15 +20,5 @@ namespace task.Controller
             var conf = _configurationService.CreateDefaultConfiguration();
             return Ok(conf);
         }
-
-        [HttpPost("validate")]
-        public IActionResult ValidateConfiguration([FromBody] GameConfiguration conf)
-        {
-            if (ModelState.IsValid && _configurationService.Validate(conf))
-            {
-                return Ok(new { Valid = true });
-            }
-            return BadRequest("Incorrect configuration");
-        }
     }
 }

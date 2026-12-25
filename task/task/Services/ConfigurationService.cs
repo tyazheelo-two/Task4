@@ -27,5 +27,11 @@ namespace task.Services
             }            
             return false;
         }
+
+        public Move? GetMove(GameConfiguration conf, Guid MoveId)
+        {
+            return conf.GetMove(MoveId);
+        }
+
     }
 }

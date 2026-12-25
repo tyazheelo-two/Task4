@@ -14,12 +14,5 @@ namespace task.Domain
             Id = id;
             Name = name;
         }
-        public void Rename(string newName)
-        {
-            if(!string.IsNullOrWhiteSpace(newName))
-            {
-                Name = newName;
-            }
-        }
     }
 }

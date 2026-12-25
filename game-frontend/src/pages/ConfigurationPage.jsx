@@ -26,7 +26,7 @@ function ConfigurationPage({ configuration, setConfiguration }) {
         setDraggedId(null);
     }
 
-    function geretateMoveName(moves)
+    function gererateMoveName(moves)
     {
         const usedNames = moves.map(move => move.name.toLowerCase());
         const availableNames = moveNames.filter(name => !usedNames.includes(name.toLowerCase()));
@@ -36,7 +36,7 @@ function ConfigurationPage({ configuration, setConfiguration }) {
     }
 
     function handleAddMove() {
-        const newMoveName = geretateMoveName(moves);
+        const newMoveName = gererateMoveName(moves);
         if (!newMoveName) return;
         const newMove = {
         id: crypto.randomUUID(),

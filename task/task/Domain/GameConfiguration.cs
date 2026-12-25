@@ -6,10 +6,10 @@ namespace task.Domain
     {
         [JsonInclude]
         public List<Move> Moves { get; private set; } = new(); 
+
         public GameConfiguration()
-        {
-            
-        }
+        {}
+
         public void AddMove(Move move)
         {
             var existingMove = Moves.FirstOrDefault(m => m.Id == move.Id);
@@ -18,28 +18,15 @@ namespace task.Domain
                 Moves.Add(move);
             }
         }
-        public void RemoveMove(Guid id)
+
+        public int GetMoveIndex(Guid id)
         {
-            var move = Moves.FirstOrDefault(m => m.Id == id);
-            if (move != null && Moves.Count - 1 >= 3)
-            {
-                Moves.Remove(move);
-            }
+            return Moves.FindIndex(m => m.Id == id);
         }
-        public void ReorderMoves(List<Move> orderedMoves)
+
+        public Move? GetMove(Guid id)
         {
-            foreach (var move in orderedMoves)
-            {
-                try
-                {
-                    _ = Moves.Single(m => m.Id == move.Id);
-                }
-                catch 
-                { 
-                    throw new ArgumentException("Incorrect list of moves: list should be a new ordered old one"); 
-                }   
-            }
-            Moves = [.. orderedMoves];
+            return Moves.Find(m => m.Id == id);
         }
     }
 }

@@ -16,13 +16,25 @@ h2, h1{
   display: flex;
   justify-content: space-around;
   align-items: center;
-  margin: 30px 0;
+  text-align: center;
+}
+
+.game-result > div {
+  width: 33.33%;
 }
 
 .error{
   color: red;
 }
-
+.success{
+  color: green;
+}
 button{
   margin:5px;
+}
+
+.current-configuration ol {
+  display: table;
+  margin: 0 auto;
+  text-align: left;
 }
