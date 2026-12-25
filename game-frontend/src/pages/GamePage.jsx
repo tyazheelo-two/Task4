@@ -222,7 +222,7 @@ function GamePage({ configuration }) {
       <section className="commitment">
         <h2>Fairness of the game</h2>
 
-        <p>Original commitment: {commitment ?? ''}</p>
+        <p>Original hash: {commitment ?? ''}</p>
 
         {calculatedHash && (
           <>
